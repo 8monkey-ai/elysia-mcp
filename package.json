@@ -1,6 +1,6 @@
 {
   "name": "@8monkey/elysia-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn Elysia routes into MCP tools using existing schemas, handlers, and metadata.",
   "keywords": [
     "ai",
@@ -46,14 +46,14 @@
     "@modelcontextprotocol/sdk": "^1.29.0"
   },
   "devDependencies": {
-    "@elysiajs/cors": "^1.4.1",
-    "@sinclair/typebox": "^0.34.49",
-    "@types/bun": "^1.2.18",
+    "@elysiajs/cors": "^1.4.2",
+    "@sinclair/typebox": "^0.34.50",
+    "@types/bun": "^1.3.14",
     "oxfmt": "^0.44.0",
     "oxlint": "^1.59.0",
     "oxlint-tsgolint": "^0.20.0",
     "typescript": "^6.0.2",
-    "zod": "^4.3.6"
+    "zod": "^4.4.3"
   },
   "peerDependencies": {
     "elysia": "^1.4.0"
