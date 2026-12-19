@@ -122,7 +122,9 @@ function discoverTools(
 
       outputSchema = cleanResponseSchema(asSchemaLike(hooks.response));
     } catch (err) {
-      warn(`[mcp] Route "${method} ${routePath}" skipped — schema conversion failed: ${String(err)}`);
+      warn(
+        `[mcp] Route "${method} ${routePath}" skipped — schema conversion failed: ${String(err)}`,
+      );
       continue;
     }
 

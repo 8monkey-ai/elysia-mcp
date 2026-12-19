@@ -49,24 +49,20 @@ function countLetters(word: string, letters: string) {
 }
 
 export function createZodE2eSampleApp() {
-  return new Elysia()
-    .use(
-      cors({
-        origin: true,
-        methods: "*",
-        allowedHeaders: "*",
-      }),
-    )
-    .get("/", () => landingPage)
-    .post(
-      "/letters/count",
-      ({ body }) => countLetters(body.word, body.letters),
-      {
+  return (
+    new Elysia()
+      .use(
+        cors({
+          origin: true,
+          methods: "*",
+          allowedHeaders: "*",
+        }),
+      )
+      .get("/", () => landingPage)
+      .post("/letters/count", ({ body }) => countLetters(body.word, body.letters), {
         body: z.object({
           word: z.string().describe("The word to analyze"),
-          letters: z
-            .string()
-            .describe("The letters to count (for example 'aeiou' for vowels)"),
+          letters: z.string().describe("The letters to count (for example 'aeiou' for vowels)"),
         }),
         response: z.object({
           word: z.string().describe("The original input word"),
@@ -86,16 +82,16 @@ export function createZodE2eSampleApp() {
           summary: "Counts occurrences of specific letters in a given word",
           mcp: true,
         },
-      },
-    )
-    // The plugin discovers the route above and exposes it as an MCP tool.
-    .use(
-      mcp({
-        name: "elysia-mcp-e2e-zod",
-        version: "0.0.0",
-        allRoutes: false,
-      }),
-    );
+      })
+      // The plugin discovers the route above and exposes it as an MCP tool.
+      .use(
+        mcp({
+          name: "elysia-mcp-e2e-zod",
+          version: "0.0.0",
+          allRoutes: false,
+        }),
+      )
+  );
 }
 
 if (import.meta.main) {

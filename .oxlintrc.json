@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "options": {
     "typeAware": true
   },
@@ -11,6 +10,7 @@
     "perf": "error"
   },
   "rules": {
+    "typescript/prefer-readonly-parameter-types": "off",
     "max-lines-per-function": "off",
     "max-classes-per-file": "off",
     "max-lines": "off",

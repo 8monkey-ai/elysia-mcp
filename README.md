@@ -38,8 +38,8 @@ Peer dependency: `elysia >= 1.4.0`
 Add `.use(mcp())` and all routes become MCP tools:
 
 ```typescript
-import { Elysia } from "elysia";
 import { mcp } from "@8monkey/elysia-mcp";
+import { Elysia } from "elysia";
 
 const app = new Elysia()
   .use(mcp())
