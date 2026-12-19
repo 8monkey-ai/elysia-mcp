@@ -27,7 +27,6 @@ Both variants expose the same `count_letters` MCP tool at `POST /mcp`.
 
 These samples are HTTP MCP servers.
 
-
 ## Test with MCP Inspector
 
 If you use MCP Inspector, connect with HTTP transport to the running endpoint:

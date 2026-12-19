@@ -48,19 +48,17 @@ function countLetters(word: string, letters: string) {
 }
 
 export function createE2eSampleApp() {
-  return new Elysia()
-    .use(
-      cors({
-        origin: true,
-        methods: "*",
-        allowedHeaders: "*",
-      }),
-    )
-    .get("/", () => landingPage)
-    .post(
-      "/letters/count",
-      ({ body }) => countLetters(body.word, body.letters),
-      {
+  return (
+    new Elysia()
+      .use(
+        cors({
+          origin: true,
+          methods: "*",
+          allowedHeaders: "*",
+        }),
+      )
+      .get("/", () => landingPage)
+      .post("/letters/count", ({ body }) => countLetters(body.word, body.letters), {
         body: t.Object({
           word: t.String({ description: "The word to analyze" }),
           letters: t.String({
@@ -84,16 +82,16 @@ export function createE2eSampleApp() {
           summary: "Counts occurrences of specific letters in a given word",
           mcp: true,
         },
-      },
-    )
-    // The plugin discovers the route above and exposes it as an MCP tool.
-    .use(
-      mcp({
-        name: "elysia-mcp-e2e",
-        version: "0.0.0",
-        allRoutes: false,
-      }),
-    );
+      })
+      // The plugin discovers the route above and exposes it as an MCP tool.
+      .use(
+        mcp({
+          name: "elysia-mcp-e2e",
+          version: "0.0.0",
+          allRoutes: false,
+        }),
+      )
+  );
 }
 
 if (import.meta.main) {

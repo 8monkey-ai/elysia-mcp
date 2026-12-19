@@ -423,11 +423,7 @@ describe("MCP Plugin Integration", () => {
 
     const getUser = result.result.tools.find((tool) => tool.name === "get_user");
     expect(getUser?.inputSchema.type).toBe("object");
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-    const props = getUser?.inputSchema.properties as
-      | Record<string, { description?: string }>
-      | undefined;
-    expect(props?.["id"]?.description).toBe("The user ID");
+    expect(getUser?.inputSchema.properties).toMatchObject({ id: { description: "The user ID" } });
     expect(getUser?.inputSchema.required).toContain("id");
   });
 });
@@ -865,12 +861,9 @@ describe("MCP Plugin with Zod schemas", () => {
     expect(getProduct?.inputSchema.type).toBe("object");
     expect(getProduct?.inputSchema.required).toContain("id");
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-    const props = getProduct?.inputSchema.properties as
-      | Record<string, { description?: string; type?: string }>
-      | undefined;
-    expect(props?.["id"]?.type).toBe("string");
-    expect(props?.["id"]?.description).toBe("Product ID");
+    expect(getProduct?.inputSchema.properties).toMatchObject({
+      id: { type: "string", description: "Product ID" },
+    });
   });
 
   it("merges Zod params + body into a flat input schema", async () => {
@@ -880,15 +873,12 @@ describe("MCP Plugin with Zod schemas", () => {
     const updateProduct = result.result.tools.find((tool) => tool.name === "update_product");
     expect(updateProduct).toBeDefined();
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-    const props = updateProduct?.inputSchema.properties as
-      | Record<string, { description?: string }>
-      | undefined;
-    expect(props).toHaveProperty("id"); // from params
-    expect(props).toHaveProperty("name"); // from body
+    const props = updateProduct?.inputSchema.properties;
+    expect(props).toMatchObject({
+      id: { description: "Product ID" }, // from params
+      name: { description: "Updated name" }, // from body
+    });
     expect(props).toHaveProperty("price"); // from body
-    expect(props?.["id"]?.description).toBe("Product ID");
-    expect(props?.["name"]?.description).toBe("Updated name");
 
     // id (params) should be required, name/price (optional body) should not
     expect(updateProduct?.inputSchema.required).toContain("id");
@@ -1068,11 +1058,7 @@ describe("MCP Plugin with mixed TypeBox and Zod schemas", () => {
     // Both should have the query parameter in their input schemas
     for (const name of ["list_tb-route", "list_zod-route"]) {
       const found = result.result.tools.find((tool) => tool.name === name);
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-      const props = found?.inputSchema.properties as
-        | Record<string, { description?: string }>
-        | undefined;
-      expect(props?.["q"]?.description).toBe("Query");
+      expect(found?.inputSchema.properties).toMatchObject({ q: { description: "Query" } });
     }
   });
 
